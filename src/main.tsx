@@ -4,24 +4,15 @@ import 'preline/preline';
 import './index.css';
 import App from './App.tsx';
 import { ThirdwebProvider } from 'thirdweb/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; // Импорт QueryClient и QueryClientProvider
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60_000,
-      gcTime: 30 * 60_000,
-      retry: 1,
-      retryDelay: 500,
-      refetchOnWindowFocus: false,
-      refetchOnReconnect: false,
-    },
-  },
-});
+const queryClient = new QueryClient(); // Создание экземпляра QueryClient
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
+      {' '}
+      {/* Оборачиваем в QueryClientProvider */}
       <ThirdwebProvider>
         <App />
       </ThirdwebProvider>
