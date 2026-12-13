@@ -10,20 +10,28 @@ interface CarouselCardSectionProps {
 
 const CarouselCardSection: React.FC<CarouselCardSectionProps> = ({ items, className }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Монтируем карточку только когда её впервые показали. Скрытые карточки больше
+  // не запускают свои хуки/запросы к RPC до первого просмотра.
+  const [mountedIndexes, setMountedIndexes] = useState<Set<number>>(() => new Set([0]));
+
+  const showIndex = (index: number) => {
+    setActiveIndex(index);
+    setMountedIndexes((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+  };
 
   const goToNext = () => {
-    setActiveIndex((prevIndex) => (prevIndex + 1) % items.length);
+    showIndex((activeIndex + 1) % items.length);
   };
 
   const goToPrevious = () => {
-    setActiveIndex((prevIndex) => (prevIndex - 1 + items.length) % items.length);
+    showIndex((activeIndex - 1 + items.length) % items.length);
   };
 
   if (items.length === 0) {
     return null;
   }
 
-  const getCardStyle = (index: number) => {
+  const getCardStyle = (index: number): React.CSSProperties => {
     const isActive = index === activeIndex;
 
     if (isActive) {
@@ -56,7 +64,7 @@ const CarouselCardSection: React.FC<CarouselCardSectionProps> = ({ items, classN
             className="absolute w-full h-full transition-all duration-300 ease-in-out"
             style={getCardStyle(index)}
           >
-            {item.component}
+            {mountedIndexes.has(index) ? item.component : null}
           </div>
         ))}
       </div>

@@ -19,10 +19,6 @@ const TOOL_DEFAULTS: ToolMetadata[] = [
   { id: 5, name: 'CONTAINER', description: 'Speed: 24.2/h', image: '/assets/tools/5.png' },
 ];
 
-function resolveIpfsUrl(uri: string): string {
-  return uri.replace('ipfs://', 'https://ipfs.io/ipfs/');
-}
-
 export function useToolMetadata() {
   const { data, isLoading } = useQuery({
     queryKey: ['toolMetadata'],
@@ -34,47 +30,10 @@ export function useToolMetadata() {
         args: [],
       })) as bigint;
 
-      if (count === 0n) return TOOL_DEFAULTS;
-
-      const numTools = Math.min(Number(count), 6);
-
-      const multicallContracts = Array.from({ length: numTools }, (_, i) => ({
-        address: contractTools.address as `0x${string}`,
-        abi: contractToolsAbi,
-        functionName: 'uri',
-        args: [BigInt(i)],
-      }));
-
-      const results = await miningPublicClient.multicall({
-        contracts: multicallContracts as any,
-      });
-
-      const metadata = await Promise.all(
-        results.map(async (result, i) => {
-          if (result.status === 'success') {
-            try {
-              const uri = result.result as string;
-              const response = await fetch(resolveIpfsUrl(uri));
-              const json = await response.json();
-              return {
-                id: i,
-                name: json.name || TOOL_DEFAULTS[i].name,
-                description: json.description || TOOL_DEFAULTS[i].description,
-                image: `/assets/tools/${i}.png`,
-              } as ToolMetadata;
-            } catch {
-              return TOOL_DEFAULTS[i];
-            }
-          }
-          return TOOL_DEFAULTS[i];
-        })
+      const numTools = Math.min(Number(count), TOOL_DEFAULTS.length);
+      return TOOL_DEFAULTS.slice(0, Math.max(numTools, 0)).concat(
+        TOOL_DEFAULTS.slice(Math.max(numTools, 0))
       );
-
-      for (let i = metadata.length; i < 6; i++) {
-        metadata.push(TOOL_DEFAULTS[i]);
-      }
-
-      return metadata;
     },
     staleTime: 600_000,
   });

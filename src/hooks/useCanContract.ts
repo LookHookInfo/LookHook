@@ -19,16 +19,21 @@ async function getUserTokenIds(accountAddress: `0x${string}`): Promise<bigint[] 
     });
     const count = Number(balance);
     if (count === 0) return [];
-    const ids: bigint[] = [];
-    for (let i = 0; i < count; i++) {
-      const id = await canPublicClient.readContract({
-        address: GALXE_NFT_ADDRESS,
+
+    const results = (await canPublicClient.multicall({
+      contracts: Array.from({ length: count }, (_, i) => ({
+        address: GALXE_NFT_ADDRESS as `0x${string}`,
         abi: galxeAbi,
-        functionName: 'tokenOfOwnerByIndex',
-        args: [accountAddress, BigInt(i)],
-      });
-      ids.push(id);
-    }
+        functionName: 'tokenOfOwnerByIndex' as const,
+        args: [accountAddress, BigInt(i)] as const,
+      })),
+    })) as unknown as { status: 'success' | 'failure'; result?: unknown }[];
+
+    const ids = results
+      .filter((r) => r.status === 'success')
+      .map((r) => r.result as bigint);
+
+    if (ids.length === 0) return null;
     return ids;
   } catch {
     return null;

@@ -11,7 +11,7 @@ const CANDY_TWEET_URL = `https://twitter.com/intent/tweet?text=${encodeURICompon
     '#hashcoin',
 )}`;
 
-function ContractLink({ href, label }: { href: string; label: string }) {
+function IconLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
@@ -159,9 +159,13 @@ export default function AirdropSection() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center text-sm font-semibold text-white">
                   Candy Cane 2027 NFT
-                  <ContractLink
+                  <IconLink
                     href="https://basescan.org/address/0xb364bE6aBCF7B2Bab04c98274d00791dE3DEF327#code"
                     label="View Candy Cane contract on Basescan"
+                  />
+                  <IconLink
+                    href="https://opensea.io/collection/candycane27"
+                    label="View Candy Cane on OpenSea"
                   />
                 </div>
                 <div className="truncate text-[11px] text-gray-500">
@@ -211,9 +215,13 @@ export default function AirdropSection() {
                   >
                     Socks Christmas Reward
                   </button>
-                  <ContractLink
+                  <IconLink
                     href="https://basescan.org/address/0xC9C79168b895cf373CE1461C558b930E7C819B44#code"
                     label="View Socks reward contract on Basescan"
+                  />
+                  <IconLink
+                    href="https://opensea.io/collection/mininghash2025"
+                    label="View Socks Christmas Reward on OpenSea"
                   />
                 </div>
                 <div className="truncate text-[11px] text-gray-500">
