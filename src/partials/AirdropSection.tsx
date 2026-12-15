@@ -5,10 +5,11 @@ import SocksClaimedModal from '@/components/SocksClaimedModal';
 import { useHolidayAirdrops } from '@/hooks/useHolidayAirdrops';
 
 const CANDY_TWEET_URL = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-  'Take on the role of a hash mining farm that can be used to produce candy cane.\n\n' +
-    '1) Mining strategy https://hashcoin.farm\n' +
-    '2) Get the NFT https://lookhook.info/airdrop\n\n' +
-    '#hashcoin',
+  '🎄 Happy holidays, friends and followers!\n\n' +
+    "Got a Socks Christmas NFT from @HashCoinFarm? Claim your HASH token gift 🎁\n" +
+    "And if you're a miner  don't forget to grab the new Candy Cane NFT ☃️\n\n" +
+    '👉 https://x.com/HashCoinFarm/status/2132751246658531555\n\n' +
+    '#Hashcoin #NFT #Mining #Crypto #Airdrop #Base #Claim',
 )}`;
 
 function IconLink({ href, label }: { href: string; label: string }) {
